@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dentysan Dental · Palomeras Sureste, Vallecas · Madrid</title>
+  <meta name="description" content="Dentysan Dental en Palomeras Sureste, Vallecas. Clínica dental de confianza. Pide cita hoy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --indigo: #3F51B5;
+      --indigo-dark: #283593;
+      --indigo-light: #E8EAF6;
+      --yellow: #FFC107;
+      --gray: #F5F5F7;
+      --white: #FFFFFF;
+      --text: #1A1A2E;
+      --text-muted: #616161;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', sans-serif; color: var(--text); background: var(--white); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(63,81,181,0.12);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.25rem;
+      color: var(--indigo-dark); letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--yellow); }
+    .nav-cta {
+      background: var(--indigo); color: var(--white);
+      padding: 8px 20px; border-radius: 6px;
+      font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.85rem;
+      text-decoration: none; letter-spacing: 0.3px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--indigo-dark); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--indigo-dark) 0%, var(--indigo) 60%, #5C6BC0 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 80px 5% 60px;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255, 193, 7, 0.08);
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,193,7,0.15); border: 1px solid rgba(255,193,7,0.4);
+      color: var(--yellow); padding: 5px 14px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+    .hero-badge svg { width: 14px; height: 14px; fill: var(--yellow); }
+    .hero h1 {
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--white); line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--yellow); font-style: normal; }
+    .hero-sub {
+      color: rgba(255,255,255,0.8); font-size: 1.1rem; line-height: 1.65;
+      margin-bottom: 36px; max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--yellow); color: var(--indigo-dark);
+      padding: 14px 30px; border-radius: 8px;
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+      padding: 14px 28px; border-radius: 8px;
+      font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    /* LOCATION CARD (right side of hero) */
+    .hero-location-card {
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px; padding: 32px; position: relative; z-index: 2;
+    }
+    .location-title {
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      color: var(--yellow); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 16px; display: flex; align-items: center; gap: 6px;
+    }
+    .location-title svg { width: 16px; height: 16px; fill: var(--yellow); }
+    .location-map {
+      width: 100%; aspect-ratio: 4/3;
+      border-radius: 10px; overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.15);
+      position: relative;
+    }
+    /* Stylized map representation */
+    .map-visual {
+      width: 100%; height: 100%;
+      background: #1a237e;
+      position: relative;
+    }
+    .map-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .map-roads {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.12) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,0.12) 2px, transparent 2px);
+      background-size: 90px 90px;
+    }
+    .map-pin {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .map-pin-dot {
+      width: 20px; height: 20px;
+      background: var(--yellow); border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 0 6px rgba(255,193,7,0.3);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(255,193,7,0.3); }
+      50% { box-shadow: 0 0 0 12px rgba(255,193,7,0.1); }
+    }
+    .map-pin-label {
+      background: var(--yellow); color: var(--indigo-dark);
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 0.65rem;
+      padding: 3px 8px; border-radius: 4px; margin-top: 6px;
+      letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .location-info { color: var(--white); font-size: 0.95rem; line-height: 1.7; }
+    .location-info strong { color: var(--yellow); display: block; margin-bottom: 4px; }
+    .location-tip {
+      margin-top: 14px;
+      background: rgba(255,193,7,0.1); border-left: 3px solid var(--yellow);
+      padding: 10px 14px; border-radius: 0 6px 6px 0;
+      font-size: 0.85rem; color: rgba(255,255,255,0.8); font-style: italic;
+    }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--gray); padding: 28px 5%;
+      display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .trust-icon {
+      width: 44px; height: 44px; background: var(--indigo-light);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-icon svg { width: 20px; height: 20px; stroke: var(--indigo); fill: none; stroke-width: 2; }
+    .trust-text strong { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--text); display: block; }
+    .trust-text span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* SERVICES */
+    .services { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Sora', sans-serif; font-weight: 600;
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--indigo); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--text);
+      margin-bottom: 10px;
+    }
+    .section-subtitle { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 48px; max-width: 560px; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+    }
+    .service-card {
+      background: var(--white); border: 1px solid #E8EAF6;
+      border-radius: 12px; padding: 28px 24px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      border-color: var(--indigo);
+      box-shadow: 0 8px 24px rgba(63,81,181,0.12);
+      transform: translateY(-3px);
+    }
+    .service-icon {
+      width: 48px; height: 48px; background: var(--indigo-light);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .service-icon svg { width: 24px; height: 24px; stroke: var(--indigo); fill: none; stroke-width: 1.8; }
+    .service-card h3 {
+      font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1rem;
+      color: var(--text); margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* HOW TO FIND US */
+    .how-to-find {
+      background: var(--indigo-light); padding: 72px 5%;
+    }
+    .how-to-find-inner { max-width: 1100px; margin: 0 auto; }
+    .find-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 40px;
+    }
+    .find-steps { display: flex; flex-direction: column; gap: 24px; }
+    .find-step {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .step-num {
+      width: 36px; height: 36px; background: var(--indigo);
+      border-radius: 50%; color: white; font-family: 'Sora', sans-serif;
+      font-weight: 700; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-content h4 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; color: var(--text); }
+    .step-content p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+    .find-address-card {
+      background: var(--white); border-radius: 14px; padding: 28px;
+      border: 1px solid rgba(63,81,181,0.15);
+    }
+    .find-address-card h3 { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; color: var(--text); }
+    .address-line {
+      display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;
+    }
+    .address-line svg { width: 18px; height: 18px; stroke: var(--indigo); fill: none; stroke-width: 2; flex-shrink: 0; margin-top: 2px; }
+    .address-line p { font-size: 0.92rem; color: var(--text); line-height: 1.5; }
+    .address-line p em { color: var(--text-muted); font-style: normal; font-size: 0.85rem; display: block; }
+
+    /* CTA */
+    .cta-section {
+      background: var(--indigo-dark);
+      padding: 72px 5%; text-align: center;
+    }
+    .cta-section h2 {
+      font-family: 'Sora', sans-serif; font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2rem); color: var(--white);
+      margin-bottom: 16px;
+    }
+    .cta-section p { color: rgba(255,255,255,0.75); font-size: 1.05rem; margin-bottom: 32px; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cta-phone {
+      background: var(--yellow); color: var(--indigo-dark);
+      padding: 14px 32px; border-radius: 8px;
+      font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.05rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      transition: transform 0.2s;
+    }
+    .cta-phone:hover { transform: scale(1.03); }
+    .cta-phone svg { width: 18px; height: 18px; stroke: var(--indigo-dark); fill: none; stroke-width: 2.5; }
+    .cta-whatsapp {
+      background: #25D366; color: white;
+      padding: 14px 28px; border-radius: 8px;
+      font-family: 'Sora', sans-serif; font-weight: 600; font-size: 1rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      transition: transform 0.2s;
+    }
+    .cta-whatsapp:hover { transform: scale(1.03); }
+    .cta-whatsapp svg { width: 18px; height: 18px; fill: white; }
+
+    /* FOOTER */
+    footer {
+      background: #1A1A2E; padding: 32px 5%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo { font-family: 'Sora', sans-serif; font-weight: 700; color: var(--white); font-size: 1.05rem; }
+    .footer-logo span { color: var(--yellow); }
+    footer p { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding-top: 90px; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .hero-sub { margin: 0 auto 36px; }
+      .hero-badge { margin: 0 auto 24px; }
+      .find-grid { grid-template-columns: 1fr; gap: 32px; }
+      .trust-bar { gap: 24px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 500px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Dentys<span>an</span></div>
+    <a href="#cita" class="nav-cta">Reservar Cita</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Palomeras Sureste · Vallecas · Madrid
+      </div>
+      <h1>Tu dentista<br/>de confianza<br/>en <em>Vallecas</em></h1>
+      <p class="hero-sub">
+        Dentysan Dental lleva años cuidando la sonrisa de las familias de Palomeras Sureste. Tratamientos completos, equipo profesional y trato cercano.
+      </p>
+      <div class="hero-actions">
+        <a href="#cita" class="btn-primary">
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.5" style="width:16px;height:16px"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Pedir Cita
+        </a>
+        <a href="#como-llegar" class="btn-outline">
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" style="width:16px;height:16px"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+    </div>
+    <!-- Location Card -->
+    <div class="hero-location-card">
+      <div class="location-title">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+        Ubicación
+      </div>
+      <div class="location-map">
+        <div class="map-visual">
+          <div class="map-grid"></div>
+          <div class="map-roads"></div>
+          <div class="map-pin">
+            <div class="map-pin-dot"></div>
+            <div class="map-pin-label">Dentysan</div>
+          </div>
+        </div>
+      </div>
+      <div class="location-info">
+        <strong>Dirección</strong>
+        Av. Rafael Alberti, 18<br/>
+        Oficinas 9-10 · Entrada Posterior<br/>
+        Palomeras Sureste, Vallecas
+      </div>
+      <div class="location-tip">
+        Entrada por la parte posterior del edificio en Av. Rafael Alberti 18
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="trust-text">
+        <strong>Equipo titulado</strong>
+        <span>Dentistas con formación oficial</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="trust-text">
+        <strong>Cita rápida</strong>
+        <span>Disponibilidad en pocos días</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="trust-text">
+        <strong>Zona Vallecas</strong>
+        <span>Clínica de barrio, trato personal</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="trust-text">
+        <strong>Sin sorpresas</strong>
+        <span>Presupuesto previo gratis</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicios">
+    <div class="section-label">Servicios</div>
+    <h2 class="section-title">Tratamientos para toda la familia</h2>
+    <p class="section-subtitle">Desde una revisión hasta tratamientos completos — te acompañamos en cada paso.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Revisión y Diagnóstico</h3>
+        <p>Exploración completa con radiografías digitales y presupuesto sin compromiso. Tu salud bucal, evaluada al detalle.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <h3>Ortodoncia</h3>
+        <p>Brackets y alineadores transparentes para niños, adolescentes y adultos. Sonrisa alineada en el tiempo que necesitas.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M4.5 12.5l7 7L20 7"/></svg>
+        </div>
+        <h3>Limpieza Profesional</h3>
+        <p>Elimina el sarro, las manchas y los restos de placa que el cepillo no alcanza. Resultados visibles en una sola sesión.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M12 14v8M8 18h8"/></svg>
+        </div>
+        <h3>Implantes Dentales</h3>
+        <p>Recupera la función y la estética con implantes de titanio de alta calidad. Solución definitiva para dientes perdidos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO FIND US -->
+  <section class="how-to-find" id="como-llegar">
+    <div class="how-to-find-inner">
+      <div class="section-label">Ubicación</div>
+      <h2 class="section-title">Cómo encontrarnos</h2>
+      <p class="section-subtitle">Estamos en Palomeras Sureste — aquí te explicamos cómo llegar sin perderte.</p>
+      <div class="find-grid">
+        <div class="find-steps">
+          <div class="find-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Llega a Av. Rafael Alberti, 18</h4>
+              <p>El edificio está en la Avenida Rafael Alberti, número 18, en la zona de Palomeras Sureste.</p>
+            </div>
+          </div>
+          <div class="find-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Usa la Entrada Posterior</h4>
+              <p>La clínica tiene acceso por la entrada posterior del edificio — no la principal. Busca el acceso trasero.</p>
+            </div>
+          </div>
+          <div class="find-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Oficinas 9 y 10</h4>
+              <p>Una vez dentro, sube a las oficinas 9-10. Allí encontrarás Dentysan Dental.</p>
+            </div>
+          </div>
+          <div class="find-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Transporte público</h4>
+              <p>Cerca de la línea 1 de Metro (Vallecas) y varias líneas de autobús. Vallecas bien comunicado con el centro.</p>
+            </div>
+          </div>
+        </div>
+        <div class="find-address-card">
+          <h3>Datos de contacto</h3>
+          <div class="address-line">
+            <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <p>Av. Rafael Alberti, 18<br/>Oficinas 9-10 · Entrada Posterior<br/>Palomeras Sureste, Madrid<em>28038 · Puente de Vallecas</em></p>
+          </div>
+          <div class="address-line">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 0 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <p>XXX XXX XXX<em>Llama para pedir tu cita</em></p>
+          </div>
+          <div class="address-line">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <p>info@dentysan.es<em>Respuesta en menos de 24h</em></p>
+          </div>
+          <div class="address-line">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <p>Lun-Vie: 9:00 – 20:00<em>Sábado: 9:00 – 14:00</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cita">
+    <h2>¿Cuándo quieres venir?</h2>
+    <p>Primera visita y presupuesto sin coste. Te esperamos en Vallecas.</p>
+    <div class="cta-actions">
+      <a href="tel:XXXXXXXXX" class="cta-phone">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 0 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        XXX XXX XXX
+      </a>
+      <a href="https://wa.me/34XXXXXXXXX" class="cta-whatsapp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.961.561 3.836 1.549 5.433L2 22l4.693-1.524A9.954 9.954 0 0012 22c5.522 0 10-4.477 10-10S17.522 2 11.999 2z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Dentys<span>an</span> Dental</div>
+    <p>Av. Rafael Alberti 18 · Palomeras Sureste · Vallecas · Madrid</p>
+    <p style="color:rgba(255,255,255,0.3);font-size:0.75rem">© 2026 Dentysan Dental · Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>
